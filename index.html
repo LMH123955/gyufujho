@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375, initial-scale=1.0">
+<title>《极地来信》</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:375px;margin:0 auto;background:#0A1420;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff;padding-bottom:40px}
+.aurora{position:fixed;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse at 30% 40%,rgba(79,195,247,.18),transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(74,222,128,.12),transparent 60%);filter:blur(30px);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:2}
+.header{text-align:center;padding:40px 20px 10px}
+.badge{display:inline-block;font-size:11px;letter-spacing:3px;color:#4FC3F7;border:1px solid rgba(79,195,247,.4);border-radius:20px;padding:4px 14px;margin-bottom:14px;background:rgba(79,195,247,.08)}
+h1{font-size:26px;font-weight:800;background:linear-gradient(90deg,#4FC3F7,#86EFAC);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.header p{font-size:13px;color:#7A8CA0}
+.sec{margin:28px 16px 0;display:flex;align-items:center;gap:10px}
+.sec .num{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#4FC3F7,#4ADE80);color:#0A1420;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec h2{font-size:17px;font-weight:700;color:#E8F0F8}
+.sec .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(79,195,247,.4),transparent)}
+.card{margin:18px 16px 0;border-radius:18px;padding:20px;cursor:pointer}
+.cc{background:linear-gradient(145deg,#2A1A1F,#1E1216);border:1px solid rgba(255,107,107,.25)}
+.cw{background:linear-gradient(145deg,#16281F,#101D17);border:1px solid rgba(74,222,128,.25)}
+.chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.chead .left{display:flex;align-items:center;gap:10px}
+.chead .icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.cc .icon{background:rgba(255,107,107,.15);color:#FF8A8A}
+.cw .icon{background:rgba(74,222,128,.15);color:#6EE7A0}
+.chead h3{font-size:18px;font-weight:700}
+.cc h3{color:#FF6B6B}
+.cw h3{color:#4ADE80}
+.tag{font-size:10px;padding:3px 10px;border-radius:10px}
+.cc .tag{background:rgba(255,107,107,.12);color:#FF9999}
+.cw .tag{background:rgba(74,222,128,.12);color:#86EFAC}
+.cimg{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px;display:block;background:rgba(255,255,255,.05)}
+.stat{margin-bottom:14px}
+.stat .ll{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.stat .name{color:#C8D4E0}
+.cc .val{color:#FF8A8A;font-weight:700}
+.cw .val{color:#6EE7A0;font-weight:700}
+.track{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.fill{height:100%;border-radius:4px}
+.cc .fill{background:linear-gradient(90deg,#FF6B6B,#FF9E6B)}
+.cw .fill{background:linear-gradient(90deg,#4ADE80,#4FC3F7)}
+.diet{margin-top:4px;background:rgba(255,255,255,.04);border-radius:12px;padding:12px 14px}
+.diet .dt{font-size:12px;color:#8A9BB0;margin-bottom:8px;display:flex;justify-content:space-between}
+.dbar{display:flex;height:26px;border-radius:8px;overflow:hidden;font-size:11px;font-weight:600}
+.dbar div{display:flex;align-items:center;justify-content:center}
+.dbar .f{background:rgba(255,193,7,.75);color:#3a2c00}
+.dbar .p{background:rgba(79,195,247,.7);color:#00253a}
+.dl{display:flex;gap:14px;margin-top:8px;font-size:11px;color:#8A9BB0}
+.dl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.dl .lf{background:rgba(255,193,7,.75)}
+.dl .lp{background:rgba(79,195,247,.7)}
+.detail{max-height:0;overflow:hidden;transition:max-height .5s}
+.card.open .detail{max-height:400px;margin-top:14px}
+.din{background:rgba(255,255,255,.04);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.8;color:#A8B8C8}
+.din strong{color:#fff}
+.hint{text-align:center;font-size:11px;color:#5A6B80;margin-top:12px}
+.hint span{display:inline-block;transition:transform .4s;font-size:10px}
+.card.open .hint span{transform:rotate(180deg)}
+.block{margin:18px 16px 0;border-radius:18px;padding:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.block p{font-size:13px;line-height:1.9;color:#B8C8D8;margin-bottom:10px}
+.block p:last-child{margin-bottom:0}
+.block strong{color:#FFD54F}
+.step{display:flex;gap:12px;margin-bottom:16px}
+.step:last-child{margin-bottom:0}
+.sn{width:24px;height:24px;border-radius:50%;background:rgba(79,195,247,.15);color:#4FC3F7;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step h4{font-size:13.5px;color:#E8F0F8;margin-bottom:4px}
+.step p{font-size:12.5px;color:#8A9BB0;line-height:1.7;margin:0}
+.mech{display:flex;align-items:center;justify-content:space-between;margin:14px 0;gap:6px}
+.mb{flex:1;text-align:center;padding:12px 6px;border-radius:12px;background:rgba(255,255,255,.05);font-size:11px;color:#C8D4E0;line-height:1.5}
+.mb b{display:block;font-size:15px;margin-bottom:6px;color:#4FC3F7}
+.mb.bad{border:1px solid rgba(255,107,107,.3)}
+.mb.good{border:1px solid rgba(74,222,128,.3)}
+.ma{color:#4FC3F7;font-size:16px}
+.fi{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.fi:last-child{border-bottom:none}
+.fi .bd{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#86EFAC;flex-shrink:0}
+.fi .inf{flex:1}
+.fi h4{font-size:13.5px;color:#E8F0F8;margin-bottom:2px}
+.fi p{font-size:11.5px;color:#8A9BB0;margin:0}
+.ft{font-size:10px;padding:3px 8px;border-radius:8px;flex-shrink:0}
+.ft.o{background:rgba(74,222,128,.15);color:#86EFAC}
+.ft.c{background:rgba(255,107,107,.15);color:#FF9999}
+.si{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start}
+.si:last-child{margin-bottom:0}
+.si .bd{width:32px;height:32px;border-radius:10px;background:rgba(255,193,7,.12);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#FFD54F;flex-shrink:0}
+.si h4{font-size:13px;color:#FFD54F;margin-bottom:2px}
+.si p{font-size:12px;color:#8A9BB0;margin:0;line-height:1.6}
+.tl{position:relative;padding-left:20px}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,#4FC3F7,#4ADE80);border-radius:2px}
+.ti{position:relative;margin-bottom:18px}
+.ti:last-child{margin-bottom:0}
+.ti::before{content:'';position:absolute;left:-19px;top:5px;width:10px;height:10px;border-radius:50%;background:#0A1420;border:2px solid #4FC3F7}
+.ti .yr{font-size:12px;color:#4FC3F7;font-weight:700;margin-bottom:3px}
+.ti .tx{font-size:12.5px;color:#B8C8D8;line-height:1.7}
+.faq{margin:18px 16px 0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.q{padding:16px;background:rgba(255,255,255,.03);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.q h4{font-size:13.5px;color:#E8F0F8;font-weight:600}
+.q .ar{color:#4FC3F7;font-size:12px;transition:transform .4s;flex-shrink:0}
+.faq.open .q .ar{transform:rotate(180deg)}
+.a{max-height:0;overflow:hidden;transition:max-height .5s;background:rgba(255,255,255,.02)}
+.faq.open .a{max-height:300px}
+.a p{padding:0 16px 16px;font-size:12.5px;line-height:1.8;color:#A8B8C8}
+.a strong{color:#FFD54F}
+.concl{margin:22px 16px 0;border-radius:18px;padding:20px;background:linear-gradient(145deg,rgba(79,195,247,.10),rgba(74,222,128,.06));border:1px solid rgba(79,195,247,.25)}
+.concl h3{font-size:15px;color:#4FC3F7;margin-bottom:10px}
+.concl p{font-size:13px;line-height:1.9;color:#B8C8D8}
+.concl strong{color:#FFD54F}
+.footnote{text-align:center;font-size:11px;color:#556575;margin-top:24px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<div class="wrap">
+<div class="header">
+<div class="badge">POLAR LETTER · 极地科普</div>
+<h1>《极地来信》</h1>
+<p>圈养 vs 野生北极熊 · 华盛顿州立大学研究</p>
+</div>
+
+<div class="sec"><div class="num">1</div><h2>两组数据的对比</h2><div class="line"></div></div>
+
+<div class="card cc" onclick="this.classList.toggle('open')">
+<div class="chead"><div class="left"><div class="icon">圈</div><h3>圈养北极熊</h3></div><span class="tag">高风险</span></div>
+<img class="cimg" src="bear-captive.jpg" alt="圈养北极熊">
+<div class="stat"><div class="ll"><span class="name">肾病死亡率（主要死因）</span><span class="val">37%</span></div><div class="track"><div class="fill" style="width:37%"></div></div></div>
+<div class="stat"><div class="ll"><span class="name">患肾病个体平均减寿</span><span class="val">-10 年</span></div><div class="track"><div class="fill" style="width:55%"></div></div></div>
+<div class="diet"><div class="dt"><span>饲料营养结构</span><span>蛋白 : 脂肪 ≈ 2~3 : 1</span></div><div class="dbar"><div class="p" style="width:70%">蛋白</div><div class="f" style="width:30%">脂肪</div></div><div class="dl"><span><i class="lp"></i>蛋白质（超标）</span><span><i class="lf"></i>脂肪</span></div></div>
+<div class="detail"><div class="din">动物园长期沿用<strong>大型猫科动物饲料配方</strong>，蛋白质约为脂肪的 2-3 倍，与野外天然食谱完全相反。肾病是圈养北极熊最常见的死因，肝病与癌症为第二大死因，均与高蛋白饮食存在潜在关联。</div></div>
+<div class="hint">点击查看详情 <span>▼</span></div>
+</div>
+
+<div class="card cw" onclick="this.classList.toggle('open')">
+<div class="chead"><div class="left"><div class="icon">野</div><h3>野生北极熊</h3></div><span class="tag">健康</span></div>
+<img class="cimg" src="bear-wild.jpg" alt="野生北极熊">
+<div class="stat"><div class="ll"><span class="name">肾病检出（600+ 只体检）</span><span class="val">0 例</span></div><div class="track"><div class="fill" style="width:2%"></div></div></div>
+<div class="stat"><div class="ll"><span class="name">整体健康与寿命</span><span class="val">显著优于圈养个体</span></div><div class="track"><div class="fill" style="width:92%"></div></div></div>
+<div class="diet"><div class="dt"><span>天然食谱结构</span><span>脂肪 : 蛋白 = 2 : 1</span></div><div class="dbar"><div class="f" style="width:66%">脂肪</div><div class="p" style="width:34%">蛋白</div></div><div class="dl"><span><i class="lf"></i>脂肪（主要能量）</span><span><i class="lp"></i>蛋白质（低需求）</span></div></div>
+<div class="detail"><div class="din">研究团队对 <strong>600 多只野生北极熊</strong>进行全面体检，未发现任何肾病迹象；628 份血清样本的肾功能指标全部处于正常范围。野外食谱以海豹脂肪为主，脂肪与蛋白质比例约为 <strong>2 : 1</strong>。自主进食实验中，圈养熊面对纯脂肪块与高蛋白肉块时，主动选择了与野生同类一致的比例。</div></div>
+<div class="hint">点击查看详情 <span>▼</span></div>
+</div>
+
+<div class="sec"><div class="num">2</div><h2>研究是怎么做的</h2><div class="line"></div></div>
+<div class="block">
+<div class="step"><div class="sn">1</div><div><h4>对比两组样本</h4><p>分析北美多家动物园圈养北极熊的尸检与病历记录，同时对 600 多只野生北极熊进行血液与尿液检测。</p></div></div>
+<div class="step"><div class="sn">2</div><div><h4>发现异常指标</h4><p>圈养组中 37% 的死亡个体死于肾病，而野生组 628 份血清样本中，肾功能指标全部正常。</p></div></div>
+<div class="step"><div class="sn">3</div><div><h4>追溯饮食差异</h4><p>对比饲料成分与天然食谱，发现蛋白与脂肪比例完全颠倒。</p></div></div>
+<div class="step"><div class="sn">4</div><div><h4>自主进食实验</h4><p>提供纯脂肪块与高蛋白肉块让熊自由选择，结果它们主动选择了接近 2 : 1 的脂肪蛋白比。</p></div></div>
+</div>
+
+<div class="sec"><div class="num">3</div><h2>数字背后的机制</h2><div class="line"></div></div>
+<div class="block">
+<p>北极熊虽然被归类为食肉目，但它的<strong>代谢系统与人类等杂食动物更接近</strong>，而不是狮子、老虎这类真正的纯肉食动物。</p>
+<div class="mech"><div class="mb bad"><b>1</b>高蛋白饲料</div><div class="ma">-&gt;</div><div class="mb bad"><b>2</b>肾脏超负荷</div><div class="ma">-&gt;</div><div class="mb bad"><b>3</b>肾衰早逝</div></div>
+<div class="mech"><div class="mb good"><b>1</b>高脂天然食谱</div><div class="ma">-&gt;</div><div class="mb good"><b>2</b>代谢平稳</div><div class="ma">-&gt;</div><div class="mb good"><b>3</b>健康长寿</div></div>
+<p>长期摄入超标蛋白质会让肾脏持续高负荷运转，最终导致慢性肾损伤。这就是圈养北极熊平均减寿约 10 年的关键原因。</p>
+</div>
+
+<div class="sec"><div class="num">4</div><h2>不止北极熊</h2><div class="line"></div></div>
+<div class="block">
+<div class="fi"><div class="bd">狮</div><div class="inf"><h4>狮子 / 老虎</h4><p>真正的纯肉食动物，需要高蛋白</p></div><span class="ft c">高蛋白需求</span></div>
+<div class="fi"><div class="bd">北</div><div class="inf"><h4>北极熊</h4><p>代谢接近杂食动物，需要高脂低蛋白</p></div><span class="ft o">高脂低蛋白</span></div>
+<div class="fi"><div class="bd">人</div><div class="inf"><h4>人类</h4><p>杂食动物，蛋白需求有限</p></div><span class="ft o">低蛋白需求</span></div>
+<p style="margin-top:14px">这意味着动物园长期使用的"大型猫科配方"从根本上就不适合北极熊，需要专门开发替代饲料。</p>
+</div>
+
+<div class="sec"><div class="num">5</div><h2>野外也有压力</h2><div class="line"></div></div>
+<div class="block">
+<div class="si"><div class="bd">冰</div><div><h4>海冰消融</h4><p>海冰是捕猎海豹的平台，冰期缩短直接减少进食时间。</p></div></div>
+<div class="si"><div class="bd">航</div><div><h4>航运与开发</h4><p>北极航道开通带来噪音污染与栖息地碎片化。</p></div></div>
+<div class="si"><div class="bd">污</div><div><h4>污染物富集</h4><p>持久性有机污染物沿食物链在脂肪中累积。</p></div></div>
+<div class="si"><div class="bd">食</div><div><h4>食物结构改变</h4><p>部分种群开始转向陆上食物，蛋白比例上升。</p></div></div>
+</div>
+
+<div class="sec"><div class="num">6</div><h2>研究时间轴</h2><div class="line"></div></div>
+<div class="block"><div class="tl">
+<div class="ti"><div class="yr">2010s</div><div class="tx">动物园观察到圈养北极熊肾病死亡率异常偏高</div></div>
+<div class="ti"><div class="yr">研究启动</div><div class="tx">华盛顿州立大学 Charles Robbins 团队介入调查</div></div>
+<div class="ti"><div class="yr">样本采集</div><div class="tx">600+ 只野生北极熊体检，628 份血清样本分析</div></div>
+<div class="ti"><div class="yr">关键发现</div><div class="tx">确认蛋白 / 脂肪比例颠倒为肾病主因</div></div>
+<div class="ti"><div class="yr">解决方案</div><div class="tx">开发出符合 2 : 1 脂肪蛋白比的替代饲料</div></div>
+</div></div>
+
+<div class="sec"><div class="num">7</div><h2>常见误区</h2><div class="line"></div></div>
+<div class="faq" onclick="this.classList.toggle('open')">
+<div class="q"><h4>北极熊不是食肉动物吗，为什么要低蛋白？</h4><span class="ar">▼</span></div>
+<div class="a"><p>分类学上的"食肉目"不等于代谢上需要高蛋白。北极熊在野外主要吃海豹的<strong>脂肪</strong>，蛋白质摄入其实很低，它的代谢系统已经适应了这种模式。</p></div>
+</div>
+<div class="faq" onclick="this.classList.toggle('open')">
+<div class="q"><h4>动物园不能直接喂海豹吗？</h4><span class="ar">▼</span></div>
+<div class="a"><p>不可行也不必要。研究团队已经开发出用<strong>植物油与特定蛋白源调配</strong>的替代饲料，能达到 2 : 1 的脂肪蛋白比，成本可控且营养均衡。</p></div>
+</div>
+<div class="faq" onclick="this.classList.toggle('open')">
+<div class="q"><h4>改饲料真的能解决问题吗？</h4><span class="ar">▼</span></div>
+<div class="a"><p>研究团队建议动物园全面替换饲料，并<strong>长期监测肝肾功能指标</strong>。早期干预可以有效延缓甚至避免肾病发生。</p></div>
+</div>
+
+<div class="concl">
+<h3>核心结论</h3>
+<p>北极熊虽被归类为食肉动物，但其代谢系统与<strong>人类等杂食动物更接近</strong>，需要的是低蛋白、高脂肪饮食。圈养饲料的蛋白超标，长期加重肾脏负担，是早逝的关键诱因。研究团队已开发出符合 2 : 1 脂肪蛋白比的替代饲料，建议动物园全面替换并长期监测肝肾功能。</p>
+</div>
+
+<div class="footnote">数据来源：华盛顿州立大学 Charles Robbins 团队研究<br>《极地来信》· 极地科普系列</div>
+
+</div>
+<script>
+document.querySelectorAll('.card,.faq').forEach(function(el){el.addEventListener('click',function(){el.classList.toggle('open');});});
+</script>
+</body>
+</html>
